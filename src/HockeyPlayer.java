@@ -1,0 +1,62 @@
+import java.awt.*;
+
+public class HockeyPlayer {
+    String name;
+    Image image;
+    int xpos;
+    int ypos;
+    int speed;
+    double dx;
+    double dy;
+    int width;
+    int height;
+    Rectangle hitbox;
+
+    public HockeyPlayer(){
+        hitbox = new Rectangle(xpos, ypos, width, height);
+        //convention for making a rectangle
+    }
+
+    public HockeyPlayer(int xposInput, int yposInput, double dxInput, double dyInput, int widthInput, int heightInput){
+        xpos = xposInput;
+        ypos = yposInput;
+        dx = dxInput;
+        dy = dyInput;
+        width = widthInput;
+        height = heightInput;
+        hitbox = new Rectangle(xpos, ypos, width, height);
+    }
+
+    public void move() {
+        xpos = xpos + (int) dx;
+        ypos = ypos + (int) dy;
+        if (xpos>=1000||xpos<=0){
+            dx=-dx;
+
+        }
+        if (ypos>=700||ypos<=0) {
+            dy=-dy;
+        }
+        /*if (xpos >= 950 || xpos <= 0) {
+            xpos=0;
+        }
+        if (ypos >= 600 || ypos <= 0) {
+            ypos=0;
+
+        }*/
+    }
+
+    /*
+    public void move(char key){
+        if (key == 'a') xpos -=speed;
+        else if (key == 'd') xpos += speed;
+        else if (key == 'w') ypos += speed;
+        else if (key == 's') ypos -= speed;
+    }
+    */
+    public static void main(String[] args) {
+
+    }
+}
+
+
