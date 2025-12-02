@@ -30,20 +30,28 @@ public class HockeyPlayer {
     public void move() {
         xpos = xpos + (int) dx;
         ypos = ypos + (int) dy;
-        if (xpos>=1000||xpos<=0){
+        /*if (xpos>=1000||xpos<=0){
             dx=-dx;
 
         }
         if (ypos>=700||ypos<=0) {
             dy=-dy;
-        }
-        /*if (xpos >= 950 || xpos <= 0) {
-            xpos=0;
-        }
-        if (ypos >= 600 || ypos <= 0) {
-            ypos=0;
-
         }*/
+        if (xpos <= 0) {
+            xpos=999;
+        }
+        if (xpos >= 1000) {
+            xpos=1;
+        }
+        if (ypos <= 0 ) {
+            ypos=699;
+
+        }
+        if (ypos >= 700 ) {
+            ypos=1;
+
+        }
+        hitbox = new Rectangle (xpos,ypos,width,height);
     }
 
     /*

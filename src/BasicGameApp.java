@@ -1,11 +1,12 @@
 //vvvvvvvvvvvvvvvvvvvvvvvvvvvvvv DON'T CHANGE! vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 // Graphics Libraries
+import jdk.jfr.internal.test.WhiteBox;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.image.BufferStrategy;
 //^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 public class BasicGameApp implements Runnable {
-
     //Sets the width and height of the program window
     final int WIDTH = 1000;
     final int HEIGHT = 700;
@@ -15,6 +16,7 @@ public class BasicGameApp implements Runnable {
     //You can set their initial values too
     // Like Mario mario = new Mario(); //
     Puck puck;
+    HockeyPlayer hockeyplayer;
     Image background;
 
 
@@ -29,7 +31,12 @@ public class BasicGameApp implements Runnable {
         //create (construct) the objects needed for the game
         puck = new Puck(500,350,1.5,1.5,100,100);
         puck.name = "Puck Puck";
-        puck.image = Toolkit.getDefaultToolkit().getImage("Puck.png");
+        puck.aliveImage = Toolkit.getDefaultToolkit().getImage("Puck.png");
+        puck.deadImage = Toolkit.getDefaultToolkit().getImage("boom.jpeg");
+
+        hockeyplayer = new HockeyPlayer(100,200,3.5,3.5,200,300);
+        hockeyplayer.name = "Hazel";
+        hockeyplayer.image = Toolkit.getDefaultToolkit().getImage("HockeyPlayer.png");
 
         background = Toolkit.getDefaultToolkit().getImage("IceRink.png");
 
@@ -42,7 +49,24 @@ public class BasicGameApp implements Runnable {
     public void moveThings() {
         //call the move() code for each object
         puck.move();
+        hockeyplayer.move();
 
+    }
+
+    public void checkCollisions(){
+        System.out.println(puck.hitbox);
+        System.out.println(hockeyplayer.hitbox);
+        if (puck.hitbox.intersects(hockeyplayer.hitbox)){
+            puck.isAlive = false;
+            System.out.println("HockeyPlayer hit puck");
+            hockeyplayer.dx=-hockeyplayer.dx;
+            hockeyplayer.dy=-hockeyplayer.dy;
+            puck.dx=-puck.dx;
+            puck.dy=-puck.dy;
+        }
+        else{
+            puck.isAlive = true;
+        }
     }
 
     //Paints things on the screen using bufferStrategy
@@ -53,9 +77,13 @@ public class BasicGameApp implements Runnable {
         //draw the images
         // Signature: drawImage(Image img, int x, int y, int width, int height, ImageObserver observer)
         g.drawImage(background, 0,0,WIDTH,HEIGHT,null);
-        g.drawImage(puck.image,puck.xpos,puck.ypos,puck.width,puck.height,null);
-
-
+        if(puck.isAlive){
+            g.drawImage(puck.aliveImage,puck.xpos,puck.ypos,puck.width,puck.height,null);
+        }
+        else{
+            g.drawImage(puck.deadImage,puck.xpos,puck.ypos,puck.width,puck.height,null);
+        }
+        g.drawImage(hockeyplayer.image,hockeyplayer.xpos,hockeyplayer.ypos,hockeyplayer.width,puck.height,null);
 
 
 
@@ -97,6 +125,7 @@ public class BasicGameApp implements Runnable {
         //for the moment we will loop things forever.
         while (true) {
             moveThings();  //move all the game objects
+            checkCollisions(); //Check for collisions
             render();  // paint the graphics
             pause(10); // sleep for 10 ms
         }
